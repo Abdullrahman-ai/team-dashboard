@@ -235,3 +235,34 @@ document.getElementById('menuToggle').addEventListener('click', () => {
 setInterval(() => {
   // Refresh activity timestamps every 60s (simulated)
 }, 60000);
+
+// ── Theme Toggle (develop branch) ─────────────────────────
+(function() {
+  const btn = document.createElement('button');
+  btn.innerHTML = '☀️';
+  btn.title = 'تبديل المظهر';
+  btn.style.cssText = 'position:fixed;bottom:24px;left:24px;z-index:999;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:18px;transition:all .25s';
+  btn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const isDark = root.style.getPropertyValue('--bg') !== '#ffffff';
+    if (isDark) {
+      root.style.setProperty('--bg', '#ffffff');
+      root.style.setProperty('--surface', '#f4f4f8');
+      root.style.setProperty('--surface2', '#e8e8f0');
+      root.style.setProperty('--text', '#0f0f1a');
+      root.style.setProperty('--muted', '#888899');
+      root.style.setProperty('--border', 'rgba(0,0,0,0.08)');
+      btn.innerHTML = '🌙';
+    } else {
+      root.style.setProperty('--bg', '#09090f');
+      root.style.setProperty('--surface', '#10101a');
+      root.style.setProperty('--surface2', '#16162a');
+      root.style.setProperty('--text', '#e2e2f0');
+      root.style.setProperty('--muted', '#6b6b8a');
+      root.style.setProperty('--border', 'rgba(255,255,255,0.07)');
+      btn.innerHTML = '☀️';
+    }
+    setTimeout(drawVelocityChart, 50);
+  });
+  document.body.appendChild(btn);
+})();
