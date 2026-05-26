@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة مراقبة أداء الفريق</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <span class="logo-diamond"></span>
+        <span class="logo-diamond"></span>
+      </div>
+      <span class="logo-text">نيكسوس</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tooltip="لوحة القيادة">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="الفريق">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>الفريق</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="المهام">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>المهام</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="التحليلات">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>التحليلات</span>
+      </a>
+      <a href="#" class="nav-item" data-tooltip="التقارير">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span>التقارير</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">م</div>
+        <div class="user-info">
+          <span class="user-name">مدير المشروع</span>
+          <span class="user-role">مسؤول النظام</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="menu-toggle" id="menuToggle">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title">
+          <h1>لوحة مراقبة الأداء</h1>
+          <p class="subtitle">منظومة التقنية الشاملة · الربع الثالث 2025</p>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <div class="live-badge">
+          <span class="pulse"></span>
+          مباشر
+        </div>
+        <div class="date-display" id="currentDate"></div>
+        <button class="notif-btn">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-count">3</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <div class="content-scroll">
+      <!-- KPI Row -->
+      <section class="kpi-grid">
+        <div class="kpi-card" data-color="cyan">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">المهام المكتملة</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" data-target="247">0</span>
+              <span class="kpi-delta positive">+12%</span>
+            </div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 78%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="amber">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">الساعات المسجّلة</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" data-target="1840">0</span>
+              <span class="kpi-delta positive">+5%</span>
+            </div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 65%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="rose">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">الإشكاليات المفتوحة</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" data-target="18">0</span>
+              <span class="kpi-delta negative">-3 من أمس</span>
+            </div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 22%"></div></div>
+          </div>
+        </div>
+        <div class="kpi-card" data-color="violet">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span class="kpi-label">نسبة الإنجاز الكلي</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" data-target="68" data-suffix="%">0</span>
+              <span class="kpi-delta positive">+8% هذا الشهر</span>
+            </div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" style="width: 68%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Row: Chart + Sprint -->
+      <section class="mid-grid">
+        <!-- Velocity Chart -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2>سرعة الإنجاز الأسبوعية</h2>
+            <div class="chart-legend">
+              <span class="legend-dot cyan"></span><span>مكتمل</span>
+              <span class="legend-dot amber"></span><span>مخطط</span>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="velocityChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Sprint Progress -->
+        <div class="card sprint-card">
+          <div class="card-header">
+            <h2>السبرينت الحالي</h2>
+            <span class="sprint-badge">Sprint 7</span>
+          </div>
+          <div class="sprint-circle-wrap">
+            <svg class="sprint-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+                stroke-dasharray="314" stroke-dashoffset="100" stroke-linecap="round"
+                transform="rotate(-90 60 60)" class="ring-progress"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#818cf8"/>
+                </linearGradient>
+              </defs>
+              <text x="60" y="55" text-anchor="middle" class="ring-pct">68%</text>
+              <text x="60" y="72" text-anchor="middle" class="ring-sub">إنجاز</text>
+            </svg>
+          </div>
+          <div class="sprint-meta">
+            <div class="sprint-meta-item">
+              <span class="meta-label">البداية</span>
+              <span class="meta-val">١ يوليو</span>
+            </div>
+            <div class="sprint-divider"></div>
+            <div class="sprint-meta-item">
+              <span class="meta-label">النهاية</span>
+              <span class="meta-val">١٤ يوليو</span>
+            </div>
+            <div class="sprint-divider"></div>
+            <div class="sprint-meta-item">
+              <span class="meta-label">المتبقي</span>
+              <span class="meta-val accent">٦ أيام</span>
+            </div>
+          </div>
+          <div class="sprint-tasks">
+            <div class="task-row"><span>نقاط مكتملة</span><span class="task-val cyan">34 نقطة</span></div>
+            <div class="task-row"><span>نقاط متبقية</span><span class="task-val amber">16 نقطة</span></div>
+            <div class="task-row"><span>مهام قيد التنفيذ</span><span class="task-val violet">7 مهام</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Team + Tasks -->
+      <section class="bottom-grid">
+        <!-- Team Performance -->
+        <div class="card team-card">
+          <div class="card-header">
+            <h2>أداء الفريق</h2>
+            <button class="card-action">عرض الكل</button>
+          </div>
+          <div class="team-list" id="teamList"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card activity-card">
+          <div class="card-header">
+            <h2>النشاط الأخير</h2>
+            <span class="activity-count">24 حدث اليوم</span>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+        </div>
+
+        <!-- Tech Stack Completion -->
+        <div class="card modules-card">
+          <div class="card-header">
+            <h2>وحدات المنظومة</h2>
+          </div>
+          <div class="modules-list" id="modulesList"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
